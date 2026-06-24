@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Last Circle Leaderboard</title>
+
+<style>
+
+body {
+    margin: 0;
+    background: #06051b;
+    color: white;
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+.header {
+    padding: 30px;
+    text-align: center;
+}
+
+h1 {
+    color: #8b2cff;
+    font-size: 45px;
+}
+
+
+table {
+
+    width: 90%;
+    margin: auto;
+    border-collapse: collapse;
+    background: #10102e;
+    box-shadow: 0 0 25px #6b00ff;
+
+}
+
+
+th {
+
+    background: #3a00ff;
+    padding: 18px;
+    font-size: 18px;
+
+}
+
+
+td {
+
+    padding: 15px;
+    text-align: center;
+    border-bottom: 1px solid #292950;
+
+}
+
+
+tr:first-child {
+
+    background: #3510ff;
+
+}
+
+
+tr:hover {
+
+    background:#24105c;
+
+}
+
+
+.rank {
+
+    color:#ffb400;
+    font-weight:bold;
+
+}
+
+
+.points {
+
+    color:#d000ff;
+    font-weight:bold;
+
+}
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<div class="header">
+
+<h1>🔥 LAST CIRCLE LEADERBOARD 🔥</h1>
+
+<p>Victory Royale = 65 Points | Elimination = 2 Points</p>
+
+</div>
+
+
+
+<table>
+
+<thead>
+
+<tr>
+
+<th>Rank</th>
+<th>Player</th>
+<th>Kills</th>
+<th>Matches</th>
+<th>Wins</th>
+<th>Points</th>
+
+</tr>
+
+</thead>
+
+
+<tbody id="board"></tbody>
+
+
+</table>
+
+
+
+<script>
+
+
+const players = [
+
+
+{
+name:"YourName",
+kills:42,
+matches:6,
+wins:2
+},
+
+
+{
+name:"Alakirbe",
+kills:30,
+matches:6,
+wins:0
+},
+
+
+{
+name:"AG FLOBBYツツ",
+kills:41,
+matches:4,
+wins:2
+},
+
+
+{
+name:"Lumpy lemons",
+kills:37,
+matches:7,
+wins:0
+},
+
+
+{
+name:"zLeo ツ",
+kills:5,
+matches:7,
+wins:0
+},
+
+
+{
+name:"thx4 qual div4",
+kills:21,
+matches:4,
+wins:0
+},
+
+
+{
+name:"Shury4ek lfo",
+kills:14,
+matches:6,
+wins:0
+},
+
+
+{
+name:"gotham skenfv!",
+kills:19,
+matches:4,
+wins:1
+},
+
+
+{
+name:"Sporg.",
+kills:17,
+matches:6,
+wins:0
+},
+
+
+{
+name:"Clapz 1v!",
+kills:24,
+matches:6,
+wins:1
+}
+
+
+];
+
+
+
+// calculate score
+
+players.forEach(player => {
+
+player.points =
+(player.wins * 65) +
+(player.kills * 2);
+
+});
+
+
+
+// sort highest to lowest
+
+players.sort((a,b)=>{
+
+return b.points - a.points;
+
+});
+
+
+
+
+// create table
+
+const board = document.getElementById("board");
+
+
+players.forEach((player,index)=>{
+
+
+board.innerHTML += `
+
+<tr>
+
+<td class="rank">${index + 1}</td>
+
+<td>${player.name}</td>
+
+<td>${player.kills}</td>
+
+<td>${player.matches}</td>
+
+<td>${player.wins}</td>
+
+<td class="points">${player.points}</td>
+
+</tr>
+
+`;
+
+});
+
+
+</script>
+
+
+</body>
+
+</html>
